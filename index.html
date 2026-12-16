@@ -585,7 +585,7 @@ nav.tabs,.chips,.sub,.seg,.pvc,.btn,.chip,.ibtn{-webkit-user-select:none;user-se
 @keyframes gPulse{0%{opacity:0}25%{opacity:.5}100%{opacity:0}}
 :root[data-mode=dark] .glow.pulse{animation-name:gPulseD}
 @keyframes gPulseD{0%{opacity:0}25%{opacity:.35}100%{opacity:0}}
-</style>
+.dday{margin-bottom:10px}.spi{border-top:1px dashed var(--line);padding:8px 0 10px}.spi .chk{margin:0;border:0;padding-bottom:2px}.spi .spd2{margin:2px 0 6px 28px}.sprs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 0 28px}#nextBox .sprs{margin:0 0 10px}.spi.ok .spd2,.spi.ok .sprs{opacity:.6}.sps{margin:12px 0 2px;color:var(--wink);font-size:14px}.sps b{font-family:"Noto Serif",Georgia,serif}@media(max-width:560px){.spi .spd2,.spi .sprs{margin-left:0}.sprs .btn{padding-left:10px;padding-right:10px}}</style>
 </head>
 <body>
 <div class="glow" id="glow" aria-hidden="true"></div>
@@ -635,25 +635,17 @@ nav.tabs,.chips,.sub,.seg,.pvc,.btn,.chip,.ibtn{-webkit-user-select:none;user-se
    <div class="legend">Bấm vào một lớp để mở lý thuyết của chương đó. Lớp có nhãn “thi” thuộc phạm vi thi cuối kỳ; C1–C3 là nền tảng. Đường nét đứt là MNN, đặt cho vui.</div>
   </div>
  </div>
- <h2>Lộ trình theo tốc độ <span class="en">Self-paced plan</span></h2>
- <p class="lead">Chọn điểm xuất phát và thời gian học mỗi ngày, sổ ôn tự tính số ngày học cho từng mức. Lộ trình đánh số “Ngày học 1, 2, 3…” chứ không gắn ngày lịch, nên nghỉ một hôm cũng không bị tính là chậm.</p>
- <div class="setup">
-  <div class="card"><h3>1 · Điểm xuất phát</h3><div class="seg" id="xpSeg"></div><p class="small">Mất gốc × 1,3 thời gian · Khá vững × 0,8. Đề thi thử luôn tính đủ 90 phút.</p></div>
-  <div class="card"><h3>2 · Thời gian học mỗi ngày</h3><div class="mpd"><input type="range" id="mpd" min="30" max="480" step="15" aria-label="Phút học mỗi ngày"><b id="mpdV"></b></div><p class="small" id="mpdD"></p></div>
-  <div class="card sg"><h3>3 · Gợi ý</h3><div id="sgBox"></div></div>
- </div>
- <div class="spds" id="spdBox"></div>
- <div class="card" id="spdDet" style="margin-top:12px"></div>
- <details class="card cmp"><summary>So sánh thời lượng từng mục ở cả 5 mức</summary><div class="tw"><table class="tb" id="cmpTb"></table></div></details>
- <div class="card" id="prgBox" style="margin-top:16px"></div>
- <div id="dayList"></div>
+ <h2>Lộ trình nước rút <span class="en">Sprint plan</span></h2>
+ <p class="lead">Chọn số ngày còn học được. Mỗi bước ghi rõ trang cần mở trong <b>Tài liệu phòng thi</b>, bài trên lớp cần làm lại và câu nào trong bộ câu hỏi của khoa. Bấm nút để mở ngay. Học bằng chính bộ tài liệu sẽ mang vào phòng thi để quen chỗ tra.</p>
+ <div class="spds" id="spSeg"></div>
+ <div id="spBox"></div>
  <h2>Bản đồ sẵn sàng <span class="en">Readiness map</span></h2>
  <p class="lead">Tự đánh giá từng khối sau mỗi buổi: Đỏ = chưa làm được, Vàng = làm được nhưng chậm hoặc hay sai, Xanh = làm chắc và đúng giờ. Đây là thước đo đáng tin hơn phần trăm đã tích.</p>
  <div class="rdmap" id="rdMap"></div>
  <p class="small" id="rdHint" style="margin-top:8px"></p>
  <div class="grid" style="margin-top:22px">
   <div class="card"><h3>Phiên tập trung</h3><div id="ftBox"></div></div>
-  <div class="card"><h3>Giai đoạn nước rút (2–3 ngày cuối)</h3><ul><li>Ngày cuối dừng học nội dung mới, chỉ đọc sổ lỗi và tài liệu mang vào phòng thi.</li><li>Làm một đề thi thử đầy đủ trước ngày thi ít nhất một ngày, không để tới tối hôm trước.</li><li>Đêm trước ngủ ít nhất 5–6 tiếng; sáng ngày thi chỉ lướt tài liệu, không giải bài mới.</li></ul><p class="small" style="margin:8px 0 4px"><b>Checklist ngày thi</b></p><div id="xdList"></div><p class="small" style="margin-top:8px">Danh sách đồ mang vào chi tiết hơn ở <button class="btn ghost sm" data-ltgo="pt">Tra cứu → Phòng thi</button></p></div>
+  <div class="card"><h3>Nguyên tắc học nước rút</h3><ul><li>Làm lại bài từ đề trắng, xem đáp số sau. Xong mỗi bài phải nói được: dạng nào, công thức ở trang nào.</li><li>Luyện trắc nghiệm bằng bộ câu hỏi của khoa. Kho câu Tự luyện của sổ ôn trùng với Thi thử, nên để dành cho buổi thi thử.</li><li>Ngày cuối không học nội dung mới sau 21h; ngủ đủ quan trọng hơn thêm một bài.</li><li>Sáng ngày thi chỉ lướt tài liệu, không giải bài mới.</li></ul><p class="small" style="margin:8px 0 4px"><b>Checklist ngày thi</b></p><div id="xdList"></div><p class="small" style="margin-top:8px">Danh sách đồ mang vào chi tiết hơn ở <button class="btn ghost sm" data-ltgo="pt">Tra cứu → Phòng thi</button></p></div><p class="small" style="margin-top:8px">Danh sách đồ mang vào chi tiết hơn ở <button class="btn ghost sm" data-ltgo="pt">Tra cứu → Phòng thi</button></p></div>
  </div>
  <details class="card lim" style="margin-top:16px"><summary>Giới hạn của lộ trình và cài đặt</summary>
   <ul><li>Thời gian là ước tính trung bình; mỗi người có thể nhanh hoặc chậm hơn 30–50%. “Kịp” nghĩa là đủ thời gian theo giả định, không phải bảo đảm kết quả.</li><li>Đề thi thử là đề giả định từ bộ câu hỏi của khoa, không phải đề thật.</li><li>Phút của mỗi khối tính từ số trang slide và số câu trong Lộ trình chương; dùng thật một tuần rồi chỉnh lại nếu lệch nhiều.</li><li>Tiến độ lưu trên máy này (hoặc tài khoản nếu đang đồng bộ).</li></ul>
@@ -879,13 +871,13 @@ const DANG=[
  {id:'d73',ch:7,t:'Nhiều lớp và nước ngầm',s:['Tính σ\'<sub>v</sub> tại mọi ranh giới (γ\' dưới MNN).','Tại mỗi ranh giới tính hai giá trị p<sub>a</sub>: trên (K lớp trên) và dưới (K lớp dưới).','Áp lực nước u = γ<sub>w</sub>h<sub>w</sub> cộng riêng.','Hợp lực từng hình, mômen quanh chân để ra điểm đặt.'],tr:'Nhân u với K<sub>a</sub>.'}
 ];
 const TV=[['Hệ số rỗng','Void ratio','e',1],['Độ rỗng','Porosity','n',1],['Độ bão hòa','Degree of saturation','S_r',1],['Độ ẩm','Water content','W',1],['Tỷ trọng hạt','Specific gravity','G_s',1],['Trọng lượng riêng đẩy nổi','Submerged unit weight',"γ'",1],['Giới hạn chảy','Liquid limit','LL, W_L',1],['Giới hạn dẻo','Plastic limit','PL, W_P',1],['Chỉ số dẻo','Plasticity index','PI, I_p',1],['Độ sệt','Liquidity index','I_L',1],['Hệ số đồng nhất','Coefficient of uniformity','C_u',1],['Hệ số cấp phối','Coefficient of curvature','C_c',1],['Độ chặt tương đối','Relative density','D_r',1],['Ứng suất bản thân','Overburden stress','σ_bt',2],['Ứng suất gây lún','Net stress increase','σ_gl',2],['Ứng suất hữu hiệu','Effective stress',"σ'",2],['Áp lực nước lỗ rỗng','Pore water pressure','u',2],['Tải băng','Strip load','',2],['Hệ số thấm','Hydraulic conductivity','k',3],['Gradient thủy lực','Hydraulic gradient','i',3],['Gradient tới hạn','Critical hydraulic gradient','i_cr',3],['Cột nước thay đổi','Falling head','',3],['Cột nước không đổi','Constant head','',3],['Độ lún','Settlement','S',4],['Cố kết','Consolidation','',4],['Hệ số cố kết','Coefficient of consolidation','C_v',4],['Nhân tố thời gian','Time factor','T_v',4],['Độ cố kết','Degree of consolidation','U',4],['Chỉ số nén','Compression index','C_c',4],['Chỉ số nở','Swelling index','C_s',4],['Áp lực tiền cố kết','Preconsolidation pressure','p_c',4],['Tỷ số quá cố kết','Overconsolidation ratio','OCR',4],['Hệ số nén','Coefficient of compressibility','a',4],['Hệ số nén thể tích','Coefficient of volume change','m_v',4],['Môđun biến dạng','Deformation modulus','E',4],['Sức chống cắt','Shear strength','s, τ_f',5],['Lực dính','Cohesion','c',5],['Góc ma sát trong','Internal friction angle','φ',5],['Nén đơn','Unconfined compression','q_u',5],['Nén ba trục','Triaxial compression','UU, CU, CD',5],['Sức chịu tải cực hạn','Ultimate bearing capacity','q_u',5],['Trạng thái giới hạn','Limit state','TTGH',5],['Hệ số an toàn','Factor of safety','FS',6],['Cung trượt','Slip circle','',6],['Phương pháp phân mảnh','Method of slices','',6],['Số ổn định','Stability number','m',6],['Áp lực đất chủ động','Active earth pressure','E_a',7],['Áp lực đất bị động','Passive earth pressure','E_p',7],['Áp lực đất tĩnh','At-rest earth pressure','E_0',7],['Tường chắn','Retaining wall','',7],['Phụ tải','Surcharge','q',7],['Vết nứt kéo','Tension crack','z_0',7],['Mực nước ngầm','Groundwater table','MNN',3]];
-const PTA=['Slide Chương 4–7 bản in, dán nhãn trang công thức','Bảng tra C4–C7 in từ mục Tra cứu → Bảng tra (k₀, bảng N, A B D, λ, Taylor, Ka Kp)','Bảng P.1–P.7 của bộ câu hỏi C5 và bảng 1–2 của bộ câu hỏi C6','Sổ lỗi in ra','Máy tính cầm tay, kiểm chế độ độ (Deg) và log₁₀','Thẻ sinh viên, bút chì, tẩy'];
+const PTA=['Tài liệu mang vào phòng thi (28 trang, in 2 mặt, ưu tiên in màu), đã ghi kết quả đối chiếu ở trang 28','Slide Chương 4–7 bản in, dán nhãn trang công thức','Bảng tra C4–C7 in từ mục Tra cứu → Bảng tra (k₀, bảng N, A B D, λ, Taylor, Ka Kp)','Bảng P.1–P.7 của bộ câu hỏi C5 và bảng 1–2 của bộ câu hỏi C6','Sổ lỗi in ra','Máy tính cầm tay, kiểm chế độ độ (Deg) và log₁₀','Thẻ sinh viên, bút chì, tẩy'];
 const PTB=['Đọc lướt toàn đề, đánh dấu câu khái niệm làm trước','Câu tính toán: viết công thức và đơn vị ra nháp trước khi bấm máy','Kiểm cột chỉ tiêu I/II, γ hay γ\', 5σ hay 10σ, ln hay log trước khi chọn đáp án','Còn 10 phút: tô hết các câu còn trống'];
 const MOCKQ={4:13,5:12,6:10,7:10}, MOCKMIN=90;
 
 /* ---------- trạng thái và lưu ---------- */
 const KEY='soOnCoHocDat.v1';
-const DEF=()=>({v:2,updated:0,plan:{},btl:{},errors:[],quiz:{},qs:{},mocks:[],mock:null,pt:{},rt:{},theme:'',view:'lotrinh',ch:0,zoom:1,ctf:'all',qm:'all',bm:{},bmd:{},bmg:{},bmp:'B',bmf:'all',md:{},mp:{},rd:{},xd:{},mpd:120,xp:'so',spd:null,exam:null,ft:null,fs:null,ftl:25});
+const DEF=()=>({v:2,updated:0,plan:{},btl:{},errors:[],quiz:{},qs:{},mocks:[],mock:null,pt:{},rt:{},theme:'',view:'lotrinh',ch:0,zoom:1,ctf:'all',qm:'all',bm:{},bmd:{},bmg:{},bmp:'B',bmf:'all',md:{},mp:{},rd:{},xd:{},mpd:120,xp:'so',spd:null,sp:null,sk:{},exam:null,ft:null,fs:null,ftl:25});
 let S=DEF(), mode='mem', ref=null, writing=false, pending=false;
 const merge=(a,b)=>Object.assign(a,b||{});
 try{const r=localStorage.getItem(KEY);if(r){S=merge(DEF(),JSON.parse(r))}mode='local'}catch(e){mode='mem'}
@@ -1336,7 +1328,8 @@ const DOCS=[
  {id:'b5',f:'Bo-cau-hoi-C5.pdf',t:'Bộ câu hỏi luyện tập C5 (có đáp án)',k:'Bộ câu hỏi',ch:[5],d:'57 câu ngắn, 332 trắc nghiệm, 84 tình huống, 28 tự luận; Phụ lục P bảng tra (tr.73–79). Đáp án, lời giải Phần E (tr.80–100).',pg:100},
  {id:'b6',f:'Bo-cau-hoi-C6.pdf',t:'Bộ câu hỏi luyện tập C6 (có đáp án)',k:'Bộ câu hỏi',ch:[6],d:'67 câu ngắn, 155 trắc nghiệm, 31 tình huống, 19 tự luận; bảng số ổn định, dữ liệu mảnh S1–S4 (tr.1–4). Đáp án, lời giải Phần E (tr.41–51).',pg:51},
  {id:'b7',f:'Bo-cau-hoi-C7.pdf',t:'Bộ câu hỏi luyện tập C7 (có đáp án)',k:'Bộ câu hỏi',ch:[7],d:'71 câu ngắn, 198 trắc nghiệm, 42 tình huống, 30 tự luận; Phụ lục P tóm tắt công thức (tr.47). Đáp án, lời giải Phần E (tr.48–61).',pg:61},
- {id:'lop',f:'Bai-tap-tren-lop.pdf',t:'Bài tập cho trong thi (trên lớp)',k:'Bài tập',ch:[4,5,6,7],d:'Bài tập lớp C4–C7, một số có đáp số của slide.',pg:8},
+ {id:'tlpt',f:'Tai-lieu-phong-thi-Co-hoc-dat.pdf',t:'Tài liệu mang vào phòng thi (28 trang)',k:'Chung',ch:[0,4,5,6,7],d:'Công thức, hình vẽ, bảng tra và bản đồ dạng bài C4–C7, kèm nền C1–C2. Mục lục theo dạng bài ở trang 2, danh sách cần đối chiếu và sổ lỗi gộp ở trang 28. In 2 mặt, ưu tiên in màu.',pg:28},
+ {id:'lop',f:'Bai-tap-tren-lop.pdf',t:'Bài tập cho trong thi (trên lớp)',k:'Bài tập',ch:[4,5,6,7],d:'Bài tập lớp C4–C7, một số có đáp số của slide. Bản cập nhật có thêm 7.4 (có đáp số), 7.5 và Ví dụ 13.8 (tr.9–10).',pg:10},
  {id:'e1',f:'De-CK-2023-05.pdf',t:'Đề CK 27/05/2023',k:'Đề cũ',ch:[4,5,7,6],d:'Tổng phân tố (bảng k₀), R_II, cố kết, tường 2 lớp có q, Fellenius/CU.',pg:3},
  {id:'e2',f:'De-CK-2023-12.pdf',t:'Đề CK 22/12/2023',k:'Đề cũ',ch:[4,5,6,7],d:'Lún phân tố, cố kết, R_II, nêm trượt, CU, tường có MNN.',pg:3},
  {id:'e3',f:'De-CK-2021-01.pdf',t:'Đề CK 16/01/2021',k:'Đề cũ',ch:[4,5,6,7],d:'Tổng phân tố, R_II, cố kết m_v, tường, Fellenius, CU.',pg:2},
@@ -1417,7 +1410,7 @@ const ROUTE={
     ask:['Vì sao điểm đặt E_a đất dính không ở H/3?'],kt:['BT lớp 7.3; BTL Câu 10, 11',2]},
    {id:'c',t:'Coulomb, phụ tải, nhiều lớp, nước ngầm',sl:'tr.5–6',pp:2,A:['câu 30–43 và 51–57 (nhóm 5, 6, 8)',21],B:['★ câu 90, 91, 93, 97, 111, 112, 115, 117, 144, 145, 147, 151',12],x:['các câu còn lại 90–128 và 144–164',48],
     kn:['K_a Coulomb với α, β, δ; trở về Rankine khi α = β = δ = 0','q·K_a, biểu đồ nhảy bậc, áp lực nước riêng'],
-    ask:['Áp lực nước có nhân K_a không, vì sao?'],kt:['BT lớp 7.2, 7.4; đề CK 05/2023 Bài 4; CK 12/2023 Bài 6; BTL Câu 12',2]},
+    ask:['Áp lực nước có nhân K_a không, vì sao?'],kt:['BT lớp 7.2, 7.4, 7.5, Ví dụ 13.8; đề CK 05/2023 Bài 4; CK 12/2023 Bài 6; BTL Câu 12',2]},
    {id:'d',t:'Kiểm tra ổn định tường chắn',sl:'tr.6–7',pp:2,A:['câu 65–71 (nhóm 10)',7],B:['★ câu 182, 183, 184, 187',4],x:['các câu còn lại 182–198',13],
     kn:['Hệ số an toàn trượt và lật, chọn f'],ask:['Có E_p thì tử số hay mẫu số thay đổi?'],kt:['Đề CK 01/2021 Câu 9–11; đề 2021 (tiểu luận) Câu 9–10',1]}],
   more:{t:'Đọc thêm (ngoài slide): chỉ làm câu ★',items:['B.7 Rankine mặt đất nghiêng: ★ câu 129, 130, 133, 134','B.9 Nêm thử và đồ giải Culmann: ★ câu 165, 166, 169, 170'],n:8},
@@ -1537,6 +1530,125 @@ const examAt=()=>{const t=new Date(S.exam||'2026-12-22T07:00');return isNaN(t)?n
 const daysLeft=()=>Math.floor((examAt()-Date.now())/864e5);
 function suggest(P){const dl=daysLeft(),ms=examAt()-Date.now();for(let i=0;i<SPD.length;i++){if(SPD[i].night?ms>0:P[i].need<=dl-1)return i}return SPD.length-1}
 
+/* ---------- lộ trình nước rút (1 / 2 / 3 / 4 ngày) ---------- */
+const TLPT='Tai-lieu-phong-thi-Co-hoc-dat.pdf',LOPF='Bai-tap-tren-lop.pdf';
+/* r: ['P',trang tài liệu phòng thi] ['L',trang BT lớp] ['E',file,trang,nhãn] ['B',chương,câu] ['G',view,chương,nhãn] */
+const SPB={
+ K:{t:'Khởi động: làm quen tài liệu phòng thi',m:20,d:'In (ưu tiên in màu) hoặc mở sẵn Tài liệu phòng thi. Đọc trang 1–2: cách dùng, mục lục theo dạng bài, quy trình 6 bước. Lướt trang 28 để biết chỗ nào còn phải đối chiếu.',r:[['P',1],['P',2],['P',28]]},
+ N:{t:'Nền C1–C2 cần cho C4–C7',m:25,d:'Chỉ đọc hiểu hình N1–N3: σ′ khi có MNN (dùng γ′), tải băng, phương pháp điểm góc. Không làm bài riêng.',r:[['P',3],['P',4],['P',5]]},
+ N2:{t:'Nền C1–C2: lướt nhanh',m:15,d:'Xem hình N1 (σ′ có MNN, dùng γ′) và N2 (điểm góc). Đủ để làm C4.',r:[['P',3],['P',4]]},
+ c4a:{t:'C4 · D4.1–D4.3: bảng nén, lún một lớp, e–log p',m:80,d:'Đọc khung D4.1–D4.3 và hình 4a, 4b. Làm lại từ đề trắng BT 4.1, 4.2, Bài 1, Bài 2 và 4.5 (e–log p), rồi mới so đáp số.',r:[['P',6],['P',7],['P',8],['L',1],['L',2],['L',4]]},
+ c4a2:{t:'C4 · D4.2: lún một lớp',m:30,d:'Đọc khung D4.2 (S = (e₁ − e₂)h/(1 + e₁) = m_vΔph). Làm Bài 1. D4.1 và D4.3 chỉ lướt tiêu đề để biết chỗ tra.',r:[['P',7],['L',2]]},
+ c4b:{t:'C4 · D4.4: tổng phân tố dưới móng',m:80,d:'Đọc khung D4.4 và hình 4c (chia phân tố, điều kiện dừng 5σ_gl / 10σ_gl). Làm BT 4.4 rồi Đề CK 05/2023 Bài 1. Bảng k₀ ở trang 11: đề cho bảng riêng thì dùng bảng của đề.',r:[['P',8],['P',11],['L',3],['E','De-CK-2023-05.pdf',1,'Đề CK 05/2023']]},
+ c4b2:{t:'C4 · D4.4: tổng phân tố dưới móng',m:60,d:'Đọc khung D4.4 và hình 4c. Làm BT 4.4 (bảng k₀ trang 11). Nhớ: trừ γD_f, phân tố không cắt ngang ranh giới lớp, dưới MNN dùng γ′.',r:[['P',8],['P',11],['L',3]]},
+ c4c:{t:'C4 · D4.5–D4.6: lún theo thời gian',m:50,d:'Đọc khung D4.5 và hình 4d (sơ đồ 0/1/2, thoát nước 1 hay 2 biên). Làm BT 4.6, 4.7. Bảng N ở trang 10.',r:[['P',9],['P',10],['L',4]]},
+ c4c2:{t:'C4 · D4.5: lún theo thời gian',m:35,d:'Đọc khung D4.5 và hình 4d. Làm BT 4.6. Nhớ: thoát nước 2 biên thì d = H/2.',r:[['P',9],['P',10],['L',4]]},
+ c4q:{t:'C4 · luyện trắc nghiệm',m:45,d:'Bộ câu hỏi của khoa, Phần B câu 149–162 (tổng phân tố) và 103–115 (cố kết). Làm trong web, tra tài liệu phòng thi như lúc thi thật.',r:[['B',4,149],['B',4,103]]},
+ c4q2:{t:'C4 · luyện trắc nghiệm',m:30,d:'Phần B câu 149–156 và 103–110, làm trong web.',r:[['B',4,149],['B',4,103]]},
+ c5a:{t:'C5 · D5.1: Mohr–Coulomb, ba trục CU và CD',m:50,d:'Đọc khung D5.1 và hình 5a (vòng Mohr dời trái một đoạn u_f). Làm BT CU và CD. Nhớ: σ′₃ = σ₃ − u_f, φ′ = 2[arctan√(σ′₁/σ′₃) − 45°].',r:[['P',13],['P',14],['L',5]]},
+ c5b:{t:'C5 · D5.2: p_tb và R_II theo TCVN 9362',m:75,d:'Đọc khung D5.2 và hình 5b (γ_II, γ′_II, đoạn kb). Làm 5.3, 5.6, Bài 2. Tra A, B, D ở trang 16. R_II dùng chỉ tiêu cột II.',r:[['P',14],['P',16],['L',5],['L',6]]},
+ c5b2:{t:'C5 · D5.2: p_tb và R_II',m:55,d:'Đọc khung D5.2 và hình 5b. Làm 5.3 (đáp số slide R = 190,87) và Bài 2. Bảng A, B, D trang 16.',r:[['P',14],['P',16],['L',5],['L',6]]},
+ c5c:{t:'C5 · D5.3–D5.4: Terzaghi, Meyerhof, TTGH I',m:50,d:'Đọc khung D5.3, D5.4 và hình 5c. Làm Phần B câu ★ 97, 99, 103, 105, 107, 113, 157, 160. Bảng N trang 18, bảng λ trang 17.',r:[['P',15],['P',16],['P',17],['P',18],['B',5,97],['B',5,157]]},
+ c5c2:{t:'C5 · D5.3: Terzaghi (đọc nhanh)',m:25,d:'Đọc khung D5.3. Làm 3 câu ★ 97, 99, 103 để biết tra bảng N ở đâu (trang 18).',r:[['P',15],['P',18],['B',5,97]]},
+ c5q:{t:'C5 · luyện trắc nghiệm',m:40,d:'Phần B câu ★ 1, 7, 13, 17, 22, 29, 31, 39, 40, 45, 64, 66, 69 (làm trong web).',r:[['B',5,1],['B',5,31],['B',5,64]]},
+ c5q2:{t:'C5 · luyện trắc nghiệm',m:30,d:'Phần B câu ★ 31, 39, 40, 45, 64, 66, 69 (thí nghiệm và R_II).',r:[['B',5,31],['B',5,64]]},
+ c6a:{t:'C6 · D6.1–D6.2: mái vô hạn, nêm phẳng',m:50,d:'Đọc khung D6.1, D6.2 và hình 6a, 6b. Làm BT 6.1, 6.2, 6.3. Nhớ: sin(β − θ), không nhầm β với θ.',r:[['P',20],['P',21],['L',6],['L',7]]},
+ c6a2:{t:'C6 · D6.2: nêm trượt phẳng',m:35,d:'Đọc khung D6.2 và hình 6b. Làm BT 6.3 (đáp số F_s = 1,652). Mái vô hạn D6.1 chỉ đọc công thức.',r:[['P',20],['P',21],['L',7]]},
+ c6b:{t:'C6 · D6.3: Fellenius',m:40,d:'Đọc khung D6.3 và hình 6c (sinα = x/R, mảnh bên kia tâm có α < 0). Làm Bài 5 trên lớp.',r:[['P',22],['L',7]]},
+ c6b2:{t:'C6 · D6.3: Fellenius',m:30,d:'Đọc khung D6.3 và hình 6c. Làm Bài 5 trên lớp, tập trung vào mômen một mảnh.',r:[['P',22],['L',7]]},
+ c6q:{t:'C6 · luyện trắc nghiệm',m:35,d:'Phần B câu ★ 1, 3, 6, 9, 26, 27, 28, 37, 42, 66, 67, 69, 115, 118.',r:[['B',6,1],['B',6,26],['B',6,66],['B',6,115]]},
+ c7a:{t:'C7 · D7.1–D7.2: E₀, Rankine, vùng kéo',m:55,d:'Đọc khung D7.1, D7.2 và hình 7a, 7b. Làm BT 7.1, 7.3 (đáp số E_a ≈ 163). Bảng K trang 26. Hợp lực đất dính đặt ở (H − z₀)/3, không phải H/3.',r:[['P',23],['P',24],['P',26],['L',8]]},
+ c7a2:{t:'C7 · D7.2: Rankine đất dính, vùng kéo',m:40,d:'Đọc khung D7.2 và hình 7b. Làm BT 7.3. Bỏ vùng kéo z₀ khi tính E_a.',r:[['P',24],['L',8]]},
+ c7b:{t:'C7 · D7.4: phụ tải q, MNN, nhiều lớp',m:65,d:'Đọc khung D7.4 và hình 7c, 7d. Làm BT 7.4 (E_a = 534,9; E_p = 37,64) và 7.5. Áp lực nước cộng riêng, không nhân K. Ngay dưới ranh giới lớp dùng K, c của lớp dưới.',r:[['P',25],['L',8],['L',9]]},
+ c7b2:{t:'C7 · D7.4: phụ tải q, MNN, nhiều lớp',m:60,d:'Đọc khung D7.4 và hình 7c, 7d. Làm BT 7.4 và 7.5.',r:[['P',25],['L',8],['L',9]]},
+ c7c:{t:'C7 · D7.3, D7.5: Coulomb và ổn định tường',m:55,d:'Đọc khung Coulomb (hình 7e: θ góc lưng tường, α góc mặt đất, δ = 2φ/3 khi đề không cho) và D7.5 (hình 7f). Làm BT 7.2 (tường nghiêng, đất nghiêng), Ví dụ 13.8 và Phần B câu ★ 182, 183, 184.',r:[['P',26],['P',27],['L',8],['L',10],['B',7,182]]},
+ c7c2:{t:'C7 · Coulomb và ổn định tường (đọc nhanh)',m:25,d:'Đọc khung Coulomb và D7.5, xem hình 7e, 7f. Ghi nhớ quy ước của môn: δ = 2φ/3. Còn sức thì làm BT 7.2.',r:[['P',26],['P',27],['L',8]]},
+ c7q:{t:'C7 · luyện trắc nghiệm',m:35,d:'Phần B câu ★ 1, 2, 4, 16, 42, 43, 49, 66, 90, 91, 93, 144, 145.',r:[['B',7,1],['B',7,42],['B',7,90],['B',7,144]]},
+ c67q:{t:'C6 + C7 · luyện trắc nghiệm',m:40,d:'C6 câu ★ 26, 27, 66, 67, 115; C7 câu ★ 42, 43, 90, 91, 144.',r:[['B',6,26],['B',6,66],['B',7,42],['B',7,90]]},
+ dc:{t:'Đối chiếu trang 28 với slide',m:30,d:'Mở slide theo từng mục trong khung “Cần đối chiếu” (11 mục), ghi kết quả bằng bút vào bản in. Mục nào slide không có thì theo ghi chú trong tài liệu.',r:[['P',28],['G','tailieu',0,'Mở mục Tài liệu']]},
+ ex1:{t:'Đề CK 22/12/2023: làm bấm giờ 90 phút',m:90,d:'Chỉ dùng tài liệu phòng thi, không mở lời giải. Mỗi bài phải nói được dạng nào, trang nào. Đề tự luận nhưng cùng các dạng tính toán của đề trắc nghiệm.',r:[['E','De-CK-2023-12.pdf',1,'Đề CK 12/2023']]},
+ ex1c:{t:'Chữa Đề CK 12/2023',m:30,d:'So với đáp số các bài tương tự trên lớp và trong tài liệu. Câu sai ghi vào Sổ lỗi.',r:[['G','soloi',0,'Mở Sổ lỗi']]},
+ ex2:{t:'Đề CK 05/2023 Bài 2–5: làm bấm giờ',m:60,d:'Bài 1 đã làm ở ngày 1. Chú ý ô k₀ in sai trong đề (0,214 → đúng 0,241).',r:[['E','De-CK-2023-05.pdf',1,'Đề CK 05/2023']]},
+ mk:{t:'Thi thử 90 phút trên web',m:90,d:'Đề giả định 45 câu, trộn C4–C7. Chỉ mở tài liệu phòng thi, bấm giờ thật. Kho câu của thi thử trùng với Tự luyện, nên đừng làm Tự luyện trước buổi này.',r:[['G','thithu',0,'Vào Thi thử']]},
+ sl:{t:'Chữa bài thi thử',m:45,d:'Mỗi câu sai: ghi vào Sổ lỗi đúng bẫy đã mắc (cột I/II, γ′, đơn vị, quy ước). Tô Bản đồ sẵn sàng bên dưới.',r:[['G','soloi',0,'Mở Sổ lỗi']]},
+ sl2:{t:'Chữa bài thi thử (nhanh)',m:30,d:'Chỉ xem câu sai, ghi bẫy vào Sổ lỗi.',r:[['G','soloi',0,'Mở Sổ lỗi']]},
+ rd:{t:'Ôn lại các khối Đỏ và Vàng',m:90,d:'Xem Bản đồ sẵn sàng bên dưới. Khối Đỏ: đọc lại khung công thức, làm lại bài trên lớp tương ứng. Khối Vàng: làm thêm 3–5 câu ★ trong bộ câu hỏi.',r:[['G','lotrinh',0,'Bản đồ sẵn sàng']]},
+ rs:{t:'Rà soát cuối',m:30,d:'Đọc “Sổ lỗi gộp” trang 28 và các khung ★ quy ước. Chuẩn bị đồ mang vào thi theo mục Phòng thi. Sau 21h không học nội dung mới.',r:[['P',28],['G','pt',0,'Mở mục Phòng thi']]},
+ rs2:{t:'Rà soát cuối (ngắn)',m:20,d:'Đọc “Sổ lỗi gộp” trang 28. Kiểm đồ mang vào thi. Đi ngủ.',r:[['P',28],['G','pt',0,'Mở mục Phòng thi']]},
+ wr:{t:'Kết ngày: tô Bản đồ sẵn sàng, ghi sổ lỗi',m:10,d:'Tự đánh giá từng khối vừa học (Đỏ, Vàng, Xanh). Lỗi đã mắc hôm nay ghi vào Sổ lỗi.',r:[['G','soloi',0,'Mở Sổ lỗi']]}
+};
+/* mỗi phương án: ngày → buổi → các bước (mã trong SPB) */
+const SPR={
+ 4:{nm:'4 ngày',h:'Khoảng 5–6 giờ học mỗi ngày. Đủ mọi dạng tính toán, 1 thi thử, 2 đề cũ.',
+  up:['Làm lại toàn bộ bài trên lớp C4–C7, kể cả 7.4, 7.5, Ví dụ 13.8','Có 1 thi thử và 2 đề CK cũ bấm giờ','Còn một buổi ôn riêng các khối yếu'],
+  dn:['Phần đọc thêm ngoài slide (Bishop, Taylor, Eurocode…) chỉ đọc lướt khi gặp trong bộ câu hỏi','Không làm hết Phần B, chỉ các câu ★ được chọn'],
+  days:[
+   {t:'Khởi động và Chương 4',s:[['Sáng',['K','N','c4a']],['Chiều',['c4b','c4c']],['Tối',['c4q','wr']]]},
+   {t:'Chương 5 và Chương 6',s:[['Sáng',['c5a','c5b']],['Chiều',['c5c','c5q']],['Tối',['c6a','c6b','wr']]]},
+   {t:'Chương 7 và đề cũ',s:[['Sáng',['c7a','c7b']],['Chiều',['c7c','c7q','c6q']],['Tối',['ex1','ex1c','wr']]]},
+   {t:'Thi thử, ôn chỗ yếu, rà soát',s:[['Sáng',['mk','sl']],['Chiều',['rd','dc','ex2']],['Tối',['rs']]]}]},
+ 3:{nm:'3 ngày',h:'Khoảng 5 giờ học mỗi ngày. Đủ các dạng chính, 1 thi thử.',
+  up:['Vẫn làm lại hầu hết bài trên lớp','Có 1 thi thử 90 phút và buổi chữa','Có thời gian đối chiếu trang 28'],
+  dn:['Bỏ đề CK cũ bấm giờ (chỉ làm Bài 1 đề 05/2023)','C4 rút còn Bài 1–2, BT 4.4, 4.5–4.7','Terzaghi và luyện trắc nghiệm C5–C7 rút gọn'],
+  days:[
+   {t:'Khởi động, Chương 4, mở đầu Chương 5',s:[['Sáng',['K','N2','c4a2','c4b']],['Chiều',['c4c','c4q2']],['Tối',['c5a','wr']]]},
+   {t:'Chương 5, Chương 6, mở đầu Chương 7',s:[['Sáng',['c5b','c5c2','c5q2']],['Chiều',['c6a','c6b']],['Tối',['c7a','wr']]]},
+   {t:'Chương 7, thi thử, rà soát',s:[['Sáng',['c7b','c7c2','c67q']],['Chiều',['mk','sl']],['Tối',['dc','rs']]]}]},
+ 2:{nm:'2 ngày',h:'Khoảng 6 giờ học mỗi ngày. Chỉ các dạng ra đều trong đề cũ, 1 thi thử.',
+  up:['Phủ các dạng tính toán ra đều: tổng phân tố, cố kết, CU, R_II, nêm, Fellenius, Rankine, q + MNN + 2 lớp','Có 1 thi thử'],
+  dn:['D4.1, D4.3, D4.6 và Terzaghi chỉ đọc lướt: mất phần câu lý thuyết và câu tra bảng hiếm','Mái vô hạn, Coulomb, ổn định tường chỉ đọc công thức','Không đề cũ, không buổi ôn khối yếu riêng'],
+  days:[
+   {t:'Khởi động, Chương 4, Chương 5',s:[['Sáng',['K','N2','c4a2','c4b2']],['Chiều',['c4c2','c4q2','c5a']],['Tối',['c5b2','c5c2','wr']]]},
+   {t:'Chương 6, Chương 7, thi thử',s:[['Sáng',['c6a2','c6b2','c7a2']],['Chiều',['c7b2','c7c2','c67q']],['Tối',['mk','sl2','rs2']]]}]},
+ 1:{nm:'1 ngày',h:'Khoảng 9 giờ học, ngồi bàn gần 11 giờ (7:30–22:30). Phương án cứu cánh.',
+  up:['Nắm khung của 8 dạng tính toán chính, mỗi dạng làm 1 bài','Biết tra tài liệu phòng thi','Có 1 thi thử để quen nhịp 90 phút'],
+  dn:['Không luyện trắc nghiệm riêng từng chương','Bỏ nhiều câu lý thuyết và dạng ít gặp (e–log p, Terzaghi, Coulomb, mái vô hạn)','Thiếu thời gian chữa kỹ; ngủ ít nhất 6 tiếng vẫn quan trọng hơn học thêm'],
+  days:[
+   {t:'Một ngày',s:[['Sáng (7:30–11:30)',['K','c4b2','c4c2','c4a2','c5a']],['Chiều (13:30–17:30)',['c5b2','c7a2','c7b2']],['Tối (18:30–22:30)',['c6a2','c6b2','mk','sl2','rs2']]]}]}
+};
+const spId=(n,di,k)=>'p'+n+'d'+di+k;
+const spDays=n=>SPR[n].days.map((d,di)=>({t:d.t,s:d.s.map(([nm,ks])=>({nm,it:ks.map(k=>({k,id:spId(n,di,k),...SPB[k]}))}))}));
+const spAll=n=>spDays(n).flatMap((d,di)=>d.s.flatMap(s=>s.it.map(x=>({...x,di,ss:s.nm}))));
+const spMin=n=>spAll(n).reduce((a,x)=>a+x.m,0);
+function spSug(){const dl=daysLeft();return dl>=4?4:dl>=1?dl:1}
+function spCur(){return S.sp&&SPR[S.sp]?S.sp:spSug()}
+function spRes(r){
+ if(r[0]==='P')return '<button class="btn ghost sm" data-open="'+TLPT+'" data-page="'+r[1]+'">Tài liệu tr.'+r[1]+'</button>';
+ if(r[0]==='L')return '<button class="btn ghost sm" data-open="'+LOPF+'" data-page="'+r[1]+'">BT lớp tr.'+r[1]+'</button>';
+ if(r[0]==='E')return '<button class="btn ghost sm" data-open="'+r[1]+'" data-page="'+r[2]+'">'+esc(r[3])+'</button>';
+ if(r[0]==='B')return '<button class="btn ghost sm" data-spbm="'+r[1]+'|'+r[2]+'">C'+r[1]+' Phần B câu '+r[2]+'</button>';
+ if(r[0]==='G')return '<button class="btn ghost sm" data-spgo="'+r[1]+'|'+r[2]+'">'+esc(r[3])+'</button>';
+ return '';
+}
+function spStep(x){const ok=!!(S.sk&&S.sk[x.id]);return '<div class="spi'+(ok?' ok':'')+'"><label class="chk'+(ok?' done':'')+'"><input type="checkbox" data-sk="'+x.id+'"'+(ok?' checked':'')+'><span>'+fmt(x.t)+'<small>'+fh(x.m)+'</small></span></label><p class="small spd2">'+fmt(x.d)+'</p><p class="sprs">'+x.r.map(spRes).join('')+'</p></div>'}
+function renderSprint(){
+ if(!S.sk)S.sk={};
+ const box=$('#spBox');if(!box)return;
+ const cur=spCur(),sg=spSug(),dl=daysLeft(),D=spDays(cur),all=spAll(cur),tot=spMin(cur),done=all.filter(x=>S.sk[x.id]),left=tot-done.reduce((a,x)=>a+x.m,0),pc=tot?Math.round((1-left/tot)*100):0;
+ $('#spSeg').innerHTML=[4,3,2,1].map(n=>{const P=SPR[n],m=spMin(n);return '<button class="spd'+(n===cur?' on':'')+'" data-sp="'+n+'" aria-pressed="'+(n===cur)+'"><span class="nm">'+P.nm+(n===sg?' <i class="tag lop">Gợi ý</i>':'')+'</span><span class="big">'+fh(m)+'</span><span class="small">học · ngồi bàn ≈ '+fh(m*1.2)+'</span><span class="small hint">'+esc(P.h)+'</span></button>'}).join('');
+ const P=SPR[cur];
+ let h='<div class="card" style="margin-top:12px"><p style="margin:0 0 6px"><b>'+P.nm+'</b>'+(dl>cur&&cur===4?' · còn '+dl+' ngày trước ngày thi: ngày dư dùng để ôn khối Đỏ, Vàng hoặc làm thêm đề CK 01/2021.':'')+(S.sp&&S.sp!==sg?' <button class="btn ghost sm" data-sp="auto">Theo gợi ý</button>':'')+'</p><div class="grid2"><div><b class="ok">Được</b><ul>'+P.up.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul></div><div><b class="warn">Đánh đổi</b><ul>'+P.dn.map(x=>'<li>'+fmt(x)+'</li>').join('')+'</ul></div></div></div>';
+ h+='<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>Đã xong '+pc+'% phương án '+P.nm+'</b><span class="small">còn khoảng '+fh(left)+' học · ngồi bàn ≈ '+fh(left*1.2)+'</span></div><div class="bar2 big"><i style="width:'+pc+'%"></i></div><p class="small" style="margin:6px 0 0">Mỗi phương án lưu tiến độ riêng. Lộ trình đánh số “Ngày học” chứ không gắn ngày lịch. Thời gian là ước tính, chưa gồm nghỉ: cứ 25–30 phút học nghỉ 5 phút.</p></div>';
+ const fu=D.findIndex(d=>d.s.some(s=>s.it.some(x=>!S.sk[x.id])));
+ h+=D.map((d,j)=>{const its=d.s.flatMap(s=>s.it),mn=its.reduce((a,x)=>a+x.m,0),ok=its.every(x=>S.sk[x.id]);
+  return '<details class="dday'+(ok?' ok':'')+(j===fu?' now':'')+'"'+(j===fu?' open':'')+'><summary><b>'+(D.length>1?'Ngày học '+(j+1)+' · ':'')+esc(d.t)+'</b><span>'+(ok?'Đã xong':fh(mn)+' học · ngồi bàn ≈ '+fh(mn*1.2))+'</span>'+(j===fu?'<i class="tag lop">Đang học</i>':'')+'</summary>'+
+  d.s.map(s=>'<p class="sps"><b>'+esc(s.nm)+'</b> · '+fh(s.it.reduce((a,x)=>a+x.m,0))+'</p>'+s.it.map(spStep).join('')).join('')+'</details>'}).join('');
+ box.innerHTML=h;
+ /* bước tiếp theo + dòng đếm ngược */
+ const nx=all.find(x=>!S.sk[x.id]);
+ $('#nextBox').innerHTML=nx?'<p class="small" style="margin:0 0 6px">'+P.nm+(D.length>1?' · Ngày học '+(nx.di+1):'')+' · '+esc(nx.ss)+'</p><p class="nx-t">'+fmt(nx.t)+'</p><p class="small" style="margin:4px 0 8px">Khoảng '+fh(nx.m)+'. '+fmt(nx.d)+'</p><p class="sprs">'+nx.r.map(spRes).join('')+'</p><button class="btn sm" data-sknext="'+nx.id+'">Xong bước này</button>':'<p class="small">Đã xong phương án '+P.nm+'. Ôn lại khối Đỏ, Vàng trên bản đồ sẵn sàng và đọc lại trang 28.</p>';
+ const ms=examAt()-Date.now();
+ $('#cdLine').innerHTML=ms<=0?'':'Phương án <b>'+P.nm+'</b>: '+(left?'còn khoảng <b>'+fh(left)+'</b> học':'đã xong')+(dl>=1?', còn '+dl+' ngày trước ngày thi.':'.');
+}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const sp=t.closest('[data-sp]');if(sp){S.sp=sp.dataset.sp==='auto'?null:+sp.dataset.sp;save();renderSprint();return}
+ const bm=t.closest('[data-spbm]');if(bm){const [c,n]=bm.dataset.spbm.split('|');bmOpen(+c,'B',+n);return}
+ const g=t.closest('[data-spgo]');if(g){const [v,c]=g.dataset.spgo.split('|');if(v==='lotrinh'){const el=$('#rdMap');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}if(FILTERED.includes(v)&&S.ch!==+c)setCh(+c);show(v);return}
+ const nx=t.closest('[data-sknext]');if(nx){S.sk=S.sk||{};S.sk[nx.dataset.sknext]=true;save();renderSprint();return}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset.sk;if(k){S.sk=S.sk||{};S.sk[k]=e.target.checked;save();renderSprint()}});
+
 function renderHome(){
  const P=SPD.map((_,i)=>plan(i)),sg=suggest(P),cur=S.spd==null?sg:S.spd,p=P[cur],sp=SPD[cur],dl=daysLeft(),ms=examAt()-Date.now();
  $('#h1').textContent=ms<=0?(ms>-864e5/2?'Hôm nay thi, bình tĩnh nhé':'Đã qua kỳ thi'):dl>0?'Còn '+dl+' ngày tới kỳ thi':'Kỳ thi ngay ngày mai';
@@ -1550,6 +1662,7 @@ function renderHome(){
  let h='';
  CH.forEach(c=>{const q=chProg(c.n);h+='<div class="lay'+(c.n>=4?' exam':'')+'" data-lay="'+c.n+'" style="'+chStyle(c.n)+'" title="Mở lý thuyết Chương '+c.n+'"><div class="nm"><b>C'+c.n+'</b><small>'+c.nm+'</small></div><div class="band"><div class="fill" style="width:'+q+'%"></div></div><div class="pc">'+q+'%</div></div>';if(c.n===2)h+='<div class="mnn"><span>MNN</span></div>'});
  $('#logRows').innerHTML=h;
+ if($('#spdBox')){
  /* thiết lập */
  $('#xpSeg').innerHTML=KXP.map(x=>'<button data-xp="'+x[0]+'" aria-pressed="'+((S.xp||'so')===x[0])+'">'+x[1]+'</button>').join('');
  $('#mpdV').textContent=fh(S.mpd);$('#mpdD').textContent='ngồi bàn ≈ '+fh(S.mpd*1.2)+' (đã tính nghỉ 5 phút mỗi 25 phút)';
@@ -1571,7 +1684,8 @@ function renderHome(){
  $('#dayList').innerHTML=p.D.map((d,j)=>{const mn=d.it.reduce((s,x)=>s+x.min,0);
   return '<details class="dday'+(d.done?' ok':'')+(j===p.fu?' now':'')+'"'+(j===p.fu?' open':'')+'><summary><b>'+U+' '+(j+1)+'</b><span>'+(d.done?'Đã xong':fh(mn)+' học · ngồi bàn ≈ '+fh(mn*1.2))+'</span>'+(j===p.fu?'<i class="tag lop">Tiếp theo</i>':'')+'</summary>'+
   d.it.map(x=>{const ev=evid(x.m);return '<div class="ditem"><label class="chk'+(x.done?' done':'')+'"><input type="checkbox" data-pc="'+x.m.id+'|'+x.i+'|'+x.n+'"'+(x.done?' checked':'')+(ev?' disabled title="Đã có bằng chứng hoàn thành"':'')+'><span>'+fmt(x.m.t)+(x.n>1?' · phần '+(x.i+1)+'/'+x.n:'')+'<small>'+fh(x.min)+(ev?' · tự đánh dấu từ '+(x.m.blk?'các bước trong Lộ trình chương':x.m.id==='tl'?'kết quả tự luyện':'bài thi thử đã nộp'):'')+'</small></span></label><button class="btn ghost sm" data-ltgo="'+x.m.id+'">Mở</button></div>'}).join('')+'</details>'}).join('');
- renderReady();renderFocus();
+ }
+ renderReady();renderFocus();renderSprint();
  $('#xdList').innerHTML=XD.map((x,i)=>'<label class="chk'+(S.xd[i]?' done':'')+'"><input type="checkbox" data-xd="'+i+'"'+(S.xd[i]?' checked':'')+'><span>'+esc(x)+'</span></label>').join('');
  if(document.activeElement!==$('#examIn'))$('#examIn').value=(S.exam||'2026-12-22T07:00');
 }
@@ -1618,7 +1732,7 @@ function ltGo(id){
  if(m.blk)setTimeout(()=>{const k=ROUTE[c].blocks.findIndex(b=>b.id===m.blk),el=$$('#rtBox .rb')[k];if(el){el.scrollIntoView({block:'start',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},120);
 }
 const RST={
- plan:['Làm lại lộ trình','Xoá: trạng thái các mục học, các bước đã tích trong Lộ trình chương, mức tốc độ, điểm xuất phát, số giờ mỗi ngày. Giữ: câu đã làm, sổ lỗi, lịch sử thi thử, tiến độ BTL.'],
+ plan:['Làm lại lộ trình','Xoá: các bước đã tích trong Lộ trình nước rút, phương án đã chọn, trạng thái các mục học, các bước đã tích trong Lộ trình chương, mức tốc độ, điểm xuất phát, số giờ mỗi ngày. Giữ: câu đã làm, sổ lỗi, lịch sử thi thử, tiến độ BTL.'],
  cnt:['Đặt lại bộ đếm theo dõi','Xoá: số phiên tập trung, bản đồ sẵn sàng. Giữ: tiến độ lộ trình và mọi bài đã làm.'],
  all:['Xoá toàn bộ dữ liệu','Xoá mọi thứ đã lưu của sổ ôn trên máy này (và bản đồng bộ tài khoản nếu có). Không giữ lại gì.']
 };
@@ -1633,7 +1747,7 @@ $('#v-lotrinh').addEventListener('click',e=>{
  const rs=t.closest('[data-rs]');if(rs){const k=rs.dataset.rs,c=$('#rsConfirm');c.hidden=false;c.dataset.k=k;c.className='rsc'+(k==='all'?' danger':'');c.innerHTML='<b>'+RST[k][0]+'?</b><p>'+RST[k][1]+'</p><div class="row"><button class="btn'+(k==='all'?' danger':'')+' sm" data-rsok="1">Xác nhận</button><button class="btn ghost sm" data-rsno="1">Huỷ</button></div>';return}
  if(t.closest('[data-rsno]')){$('#rsConfirm').hidden=true;return}
  if(t.closest('[data-rsok]')){const k=$('#rsConfirm').dataset.k;
-  if(k==='plan'){S.md={};S.mp={};S.rt={};S.spd=null;S.xp='so';S.mpd=120}
+  if(k==='plan'){S.md={};S.mp={};S.rt={};S.spd=null;S.xp='so';S.mpd=120;S.sk={};S.sp=null}
   else if(k==='cnt'){S.fs=null;S.ft=null;S.rd={}}
   else{try{localStorage.removeItem(KEY)}catch(_){}const v=S.view;S=DEF();S.view=v}
   $('#rsConfirm').hidden=true;save();renderAll();toast(RST[k][0]+': đã xong.');return}
